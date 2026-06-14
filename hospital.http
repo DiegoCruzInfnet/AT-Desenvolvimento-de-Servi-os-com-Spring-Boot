@@ -1,0 +1,57 @@
+### Cadastrar Paciente (admin)
+POST http://localhost:8080/pacientes
+Content-Type: application/json
+Authorization: Basic admin admin123
+
+{
+  "nome": "Ana Paula",
+  "cpf": "11122233300",
+  "dataNascimento": "1995-03-10",
+  "telefone": "11988887777"
+}
+
+### Buscar Paciente por ID (user)
+GET http://localhost:8080/pacientes/1
+Authorization: Basic user user123
+
+### Listar Pacientes (user)
+GET http://localhost:8080/pacientes
+Authorization: Basic user user123
+
+### Remover Paciente (admin)
+DELETE http://localhost:8080/pacientes/1
+Authorization: Basic admin admin123
+
+### Cadastrar Médico (admin)
+POST http://localhost:8080/medicos
+Content-Type: application/json
+Authorization: Basic admin admin123
+
+{
+  "nome": "Roberto Santos",
+  "crm": "111222/SP",
+  "especialidade": "NEUROLOGIA"
+}
+
+### Listar Médicos (user)
+GET http://localhost:8080/medicos
+Authorization: Basic user user123
+
+### Ranking Médicos por Consultas (user)
+GET http://localhost:8080/medicos/ranking
+Authorization: Basic user user123
+
+### Cadastrar Consulta (admin)
+POST http://localhost:8080/consultas
+Content-Type: application/json
+Authorization: Basic admin admin123
+
+{
+  "pacienteId": 1,
+  "medicoId": 1,
+  "dataConsulta": "2026-06-20T10:00:00",
+  "observacoes": "Consulta de rotina"
+}
+
+### Health Check (público)
+GET http://localhost:8080/actuator/health
